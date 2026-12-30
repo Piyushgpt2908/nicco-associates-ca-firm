@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nicco &amp; Associates — Chartered Accountants &amp; Business Advisors</title>
+  <meta name="description" content="ICAI Peer-Reviewed Chartered Accountancy firm for Income Tax, GST, Company Registration, ROC Compliance, Audit & Startup Virtual CFO Advisory.">
+
+  <!-- Tailwind CSS & Design Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#001428',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#0F2942',
+            'light-on-primary-container': '#D1E4FF',
+            'light-secondary': '#006C4E',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#97F5CC',
+            'light-on-secondary-container': '#003827',
+            'light-background': '#F7F9FB',
+            'light-on-background': '#191C1E',
+            'light-surface': '#F7F9FB',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F2F4F6',
+            'light-surface-container': '#ECEEF0',
+            'light-on-surface': '#191C1E',
+            'light-on-surface-variant': '#43474D',
+            'light-outline': '#74777E',
+            'light-outline-variant': '#C3C6CE',
+            'light-inverse-surface': '#2D3133',
+            'light-inverse-on-surface': '#EFF1F3'
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px'
+          },
+          fontFamily: {
+            'display': ['"League Spartan"', 'sans-serif'],
+            'headline': ['"League Spartan"', 'sans-serif'],
+            'title': ['"Manrope"', 'sans-serif'],
+            'body': ['"Manrope"', 'sans-serif'],
+            'label': ['"Manrope"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['50px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Custom Styles & Animations -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- Top Page-Transition Progress Bar -->
+  <div id="route-progress" aria-hidden="true"></div>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest/95 backdrop-blur-md border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <a href="#home" data-route="home" class="flex items-center gap-3 shrink-0 group">
+          <div id="brand-logo-slot" class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_balance</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-primary leading-tight">Nicco &amp; Associates</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Chartered Accountants</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation with Sliding Indicator -->
+        <nav id="desktop-nav-wrap" aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 nav-link-wrap py-2">
+          <button type="button" data-route="home" class="nav-route-btn text-label-lg text-light-primary font-semibold pb-1 transition-colors duration-150">Home</button>
+          <button type="button" data-route="services" class="nav-route-btn text-label-lg text-light-on-surface-variant hover:text-light-primary pb-1 transition-colors duration-150">Services</button>
+          <button type="button" data-route="about" class="nav-route-btn text-label-lg text-light-on-surface-variant hover:text-light-primary pb-1 transition-colors duration-150">About Us</button>
+          <button type="button" data-route="calculator" class="nav-route-btn text-label-lg text-light-on-surface-variant hover:text-light-primary pb-1 transition-colors duration-150">Calculator</button>
+          <button type="button" data-route="blog" class="nav-route-btn text-label-lg text-light-on-surface-variant hover:text-light-primary pb-1 transition-colors duration-150">Blog</button>
+          <button type="button" data-route="insights" class="nav-route-btn text-label-lg text-light-on-surface-variant hover:text-light-primary pb-1 transition-colors duration-150">Insights</button>
+          <button type="button" data-route="contact" class="nav-route-btn text-label-lg text-light-on-surface-variant hover:text-light-primary pb-1 transition-colors duration-150">Contact</button>
+          <span id="nav-active-pill" aria-hidden="true"></span>
+        </nav>
+
+        <!-- Right CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="tel:+910000000000" class="hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded text-light-primary hover:bg-light-surface-container-low transition-colors duration-150">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+            <span class="font-body text-label-lg tabular-nums">+91 00000 00000</span>
+          </a>
+          <button type="button" data-enquire-service="Income Tax Filing" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-secondary text-light-on-secondary hover:bg-light-on-secondary-container transition-colors duration-150 shadow-sm">
+            <span class="font-body text-label-lg">Free Enquiry</span>
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden w-10 h-10 rounded border border-light-outline-variant flex items-center justify-center text-light-primary hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Animated Page Viewport -->
+    <main id="page-viewport" class="flex-1"></main>
+
+    <!-- Footer -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface pt-12 pb-24 border-t border-light-outline">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <span class="font-headline text-title-lg text-light-on-primary">Nicco &amp; Associates, Chartered Accountants</span>
+          <p class="font-body text-body-sm text-light-outline-variant max-w-md">
+            Nariman Point, Mumbai &amp; Indiranagar, Bengaluru. ICAI Firm Reg. No. 124890W.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2 items-start">
+          <span class="font-body text-label-md text-light-on-primary">Navigation</span>
+          <button type="button" data-route="services" class="text-body-sm text-light-outline-variant hover:text-light-on-primary">Services Catalog</button>
+          <button type="button" data-route="calculator" class="text-body-sm text-light-outline-variant hover:text-light-on-primary">Tax &amp; GST Calculators</button>
+          <button type="button" data-route="insights" class="text-body-sm text-light-outline-variant hover:text-light-on-primary">Statutory Portals</button>
+          <button type="button" data-route="about" class="text-body-sm text-light-outline-variant hover:text-light-on-primary">About &amp; Partners</button>
+        </div>
+
+        <div class="flex flex-col gap-2 items-start">
+          <span class="font-body text-label-md text-light-on-primary">Connect</span>
+          <a href="tel:+910000000000" class="text-body-sm text-light-outline-variant hover:text-light-on-primary tabular-nums">+91 00000 00000</a>
+          <a href="mailto:contact@example.com" class="text-body-sm text-light-outline-variant hover:text-light-on-primary">contact@example.com</a>
+          <button type="button" data-enquire-service="Income Tax Filing" class="text-body-sm text-light-secondary-container hover:underline">Start Free Enquiry</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-light-secondary text-light-on-secondary shadow-lg hover:bg-light-on-secondary-container transition-all duration-200 hover:-translate-y-0.5">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+      <span class="font-body text-label-lg">WhatsApp Us</span>
+    </a>
+
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" aria-hidden="true" class="fixed inset-0 z-50 invisible opacity-0 pointer-events-none">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-black/45 backdrop-blur-xs"></div>
+    <aside id="mobile-drawer-panel" class="absolute top-0 right-0 bottom-0 w-72 max-w-full bg-light-surface-container-lowest border-l border-light-outline-variant shadow-2xl p-6 flex flex-col justify-between translate-x-full">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-title-md text-light-primary">Menu</span>
+          <button id="mobile-close-btn" type="button" aria-label="Close menu" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <button type="button" data-route="home" class="mobile-route-btn w-full text-left px-4 py-2.5 rounded text-label-lg transition-colors">Home</button>
+          <button type="button" data-route="services" class="mobile-route-btn w-full text-left px-4 py-2.5 rounded text-label-lg transition-colors">Services</button>
+          <button type="button" data-route="about" class="mobile-route-btn w-full text-left px-4 py-2.5 rounded text-label-lg transition-colors">About Us</button>
+          <button type="button" data-route="calculator" class="mobile-route-btn w-full text-left px-4 py-2.5 rounded text-label-lg transition-colors">Calculator</button>
+          <button type="button" data-route="blog" class="mobile-route-btn w-full text-left px-4 py-2.5 rounded text-label-lg transition-colors">Blog</button>
+          <button type="button" data-route="insights" class="mobile-route-btn w-full text-left px-4 py-2.5 rounded text-label-lg transition-colors">Insights</button>
+          <button type="button" data-route="contact" class="mobile-route-btn w-full text-left px-4 py-2.5 rounded text-label-lg transition-colors">Contact</button>
+        </div>
+      </div>
+      <button type="button" data-enquire-service="Income Tax Filing" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-secondary text-light-on-secondary font-body text-label-lg">
+        <span>Start Free Enquiry</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </button>
+    </aside>
+  </div>
+
+  <!-- Blog Article Reader Modal -->
+  <div id="article-modal" aria-hidden="true" role="dialog" aria-modal="true" class="fixed inset-0 z-50 invisible opacity-0 pointer-events-none flex items-center justify-center p-4 sm:p-6">
+    <div id="article-modal-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div id="article-modal-card" class="relative w-full max-w-2xl bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-2xl p-6 sm:p-8 flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span id="modal-article-category" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md font-semibold"></span>
+          <span id="modal-article-meta" class="text-body-sm text-light-on-surface-variant"></span>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close briefing" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center text-light-primary hover:bg-light-surface-container-low shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <h2 id="modal-article-title" class="font-headline text-headline-md text-light-primary text-balance"></h2>
+      <p id="modal-article-summary" class="font-body text-body-md text-light-on-surface-variant"></p>
+      <div class="p-4 sm:p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+        <span class="font-body text-label-md text-light-primary">Key Takeaways from Our CA Partners</span>
+        <ul id="modal-article-points" class="flex flex-col gap-3"></ul>
+      </div>
+      <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-light-outline-variant">
+        <span class="text-body-sm text-light-on-surface-variant">Need personalized guidance on this topic?</span>
+        <button id="modal-enquire-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-secondary text-light-on-secondary hover:bg-light-on-secondary-container transition-colors text-label-lg">
+          <span>Book Free Consultation</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (Classic defer for universal HTTP + file:// compatibility) -->
+  <script defer src="js/svg-assets.js"></script>
+  <script defer src="js/calculators.js"></script>
+  <script defer src="js/services-data.js"></script>
+  <script defer src="js/pages-data.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

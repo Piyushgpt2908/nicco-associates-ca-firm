@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Nicco & Associates — Custom Animations, Page Transitions & Vector Styles
+   ========================================================================== */
+
+:root {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-navy: #001428;
+  --color-emerald: #006C4E;
+  --color-mint: #97F5CC;
+  --color-surface: #F7F9FB;
+}
+
+/* Base smooth scrolling & selection */
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: #97F5CC;
+  color: #001428;
+}
+
+/* Material Symbols baseline */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Top Route Progress Bar */
+#route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #006C4E 0%, #34D399 50%, #001428 100%);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 320ms var(--ease-expo), opacity 220ms ease;
+}
+
+#route-progress.active {
+  opacity: 1;
+  width: 82%;
+}
+
+#route-progress.complete {
+  opacity: 0;
+  width: 100%;
+  transition: width 180ms ease-out, opacity 250ms ease 120ms;
+}
+
+/* ==========================================================================
+   Page-to-Page Smooth Transition Container
+   ========================================================================== */
+#page-viewport {
+  position: relative;
+  will-change: opacity, transform;
+}
+
+.page-stage {
+  animation: pageEnter 460ms var(--ease-expo) forwards;
+}
+
+.page-stage.is-leaving {
+  animation: pageLeave 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.994);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes pageLeave {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.996);
+  }
+}
+
+/* Sliding Active Nav Indicator */
+.nav-link-wrap {
+  position: relative;
+}
+
+#nav-active-pill {
+  position: absolute;
+  bottom: -2px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #006C4E, #00A87A);
+  transition: left 360ms var(--ease-expo), width 360ms var(--ease-expo), opacity 200ms ease;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Scroll Reveal & Staggered Entrance Animations
+   ========================================================================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 550ms var(--ease-expo), transform 550ms var(--ease-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="scale"] {
+  transform: translateY(14px) scale(0.97);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-20px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(20px);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* ==========================================================================
+   Creative Vector & Background Patterns
+   ========================================================================== */
+.bg-vector-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(0, 20, 40, 0.065) 1.25px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.bg-vector-grid-dark {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(151, 245, 204, 0.12) 1.25px, transparent 0);
+  background-size: 26px 26px;
+}
+
+.hero-gradient-mesh {
+  background:
+    radial-gradient(640px circle at 85% 15%, rgba(0, 108, 78, 0.09), transparent 55%),
+    radial-gradient(520px circle at 12% 85%, rgba(0, 20, 40, 0.06), transparent 55%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7F9FB 100%);
+}
+
+/* Floating & Vector Motion Keyframes */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes drawPath {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 6.5s ease-in-out infinite;
+}
+
+.animate-draw-chart {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: drawPath 1.6s var(--ease-expo) 0.25s forwards;
+}
+
+.pulse-badge::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid rgba(0, 108, 78, 0.45);
+  animation: pulseRing 2.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+/* Interactive Card Micro-Lift & Accent Glow */
+.card-interactive-lift {
+  transition:
+    transform 280ms var(--ease-expo),
+    box-shadow 280ms var(--ease-expo),
+    border-color 200ms ease;
+}
+
+.card-interactive-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px -12px rgba(0, 20, 40, 0.12), 0 4px 12px -4px rgba(0, 108, 78, 0.08);
+  border-color: rgba(0, 108, 78, 0.45);
+}
+
+/* Service / Blog Filter Card Animation */
+.filter-item-enter {
+  animation: cardPop 320ms var(--ease-expo) forwards;
+}
+
+@keyframes cardPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Mobile Drawer */
+#mobile-drawer {
+  transition: opacity 260ms ease, visibility 260ms ease;
+}
+
+#mobile-drawer-panel {
+  transition: transform 340ms var(--ease-expo);
+}
+
+#mobile-drawer.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#mobile-drawer.open #mobile-drawer-panel {
+  transform: translateX(0);
+}
+
+/* Modal Reader */
+#article-modal {
+  transition: opacity 240ms ease, visibility 240ms ease;
+}
+
+#article-modal.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#article-modal-card {
+  transition: transform 320ms var(--ease-expo), opacity 240ms ease;
+  transform: translateY(18px) scale(0.97);
+}
+
+#article-modal.open #article-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+/* Smooth Progress / Donut SVG transitions */
+.svg-arc-transition {
+  transition: stroke-dasharray 450ms var(--ease-expo);
+}
+
+.bar-width-transition {
+  transition: width 450ms var(--ease-expo);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-stage,
+  .page-stage.is-leaving,
+  [data-reveal],
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-draw-chart,
+  .pulse-badge::before {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
